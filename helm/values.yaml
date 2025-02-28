@@ -1,0 +1,23 @@
+replicaCount: 3
+
+image:
+  repository: vulcan-vllm-gateway
+  tag: latest
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: 2000m
+    memory: 2Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+
